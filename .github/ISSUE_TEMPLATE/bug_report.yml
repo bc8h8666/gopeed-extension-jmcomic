@@ -1,0 +1,86 @@
+name: "问题反馈（脱敏）"
+description: "报告扩展问题。只填写脱敏信息，不要包含实际站点链接、编号、凭据、截图、日志、账户信息、资源请求或作品内容。"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。本表单只收集 Gopeed 版本、操作系统、扩展版本、`jm:test` 结果、脱敏错误类别，以及预期行为与实际行为。
+
+        请先检查以下几项。
+
+        - 不要填写或附上实际站点链接、作品编号或名称、凭据、截图、完整日志、账户信息、资源请求，也不要提供任何作品或具体内容，包括涉及未成年人性化的内容。
+        - 只描述脱敏后的现象，不要粘贴原始报错文本。
+        - 安全问题请按仓库根目录的 `SECURITY.md` 私下报告，切勿公开披露。
+
+  - type: input
+    attributes:
+      label: "Gopeed 版本"
+      description: "填写你使用的 Gopeed 客户端版本号。"
+      placeholder: "例如 2.0.x"
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: "操作系统"
+      description: "填写系统名称与版本。"
+      placeholder: "例如 Windows 11 23H2"
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: "扩展版本"
+      description: "填写实际安装的扩展版本号。"
+      placeholder: "0.2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    attributes:
+      label: "jm:test 结果"
+      description: "在 Gopeed 中新建任务，地址只填写 `jm:test` 后解析并下载，观察是否生成 `01-input.png` 和 `02-restored.png`。"
+      options:
+        - "两张图片都已正常生成"
+        - "未生成任何文件"
+        - "只生成部分文件"
+        - "生成的图片内容异常"
+        - "未运行"
+    validations:
+      required: true
+
+  - type: dropdown
+    attributes:
+      label: "脱敏错误类别"
+      description: "选择最接近的类别。不要粘贴原始报错文本，其中可能含有站点主机名或作品编号。"
+      options:
+        - "输入无法识别"
+        - "网络请求失败或超时"
+        - "服务端返回异常状态（4xx / 5xx）"
+        - "目录或章节解析失败"
+        - "图片获取、解码或渲染失败"
+        - "运行环境不满足（缺少 WebView 或 Blob 支持）"
+        - "扩展报错、崩溃或卡死"
+        - "其他（请在下方用文字说明）"
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: "预期行为与实际行为"
+      description: "用文字说明你预期发生什么、实际发生了什么。只描述脱敏后的现象。"
+      placeholder: |
+        我希望看到可选的文件列表。
+        点击解析后等待约一分钟，提示连接超时。
+    validations:
+      required: true
+
+  - type: checkboxes
+    attributes:
+      label: "脱敏确认"
+      description: "提交前请确认。"
+      options:
+        - label: "我已确认内容已脱敏，不含实际站点链接、作品编号或名称、凭据、截图、完整日志、账户信息、资源请求，也不含任何作品或具体内容。"
+          required: true
+

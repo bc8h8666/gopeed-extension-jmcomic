@@ -1,0 +1,7 @@
+{
+  "name": "jm-engine-probe",
+  "title": "Gopeed image capability test",
+  "author": "local",
+  "version": "0.1.0",
+  "scripts": [{"event":"onResolve","match":{"urls":["jm://*/*"]},"entry":"index.js"}]
+}

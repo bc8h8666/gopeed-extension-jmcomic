@@ -1,0 +1,41 @@
+{
+  "name": "gopeed-extension-jmcomic",
+  "title": "JMComic · 编号下载",
+  "icon": "icon.png",
+  "author": "bc8h8666",
+  "version": "0.2.1",
+  "description": "非官方 Gopeed 桌面扩展。按编号、作品页或章节页解析，支持批量去重、选页与图片还原。关闭直接下载后用 jm:test 自测。",
+  "homepage": "https://github.com/bc8h8666/gopeed-extension-jmcomic",
+  "repository": {
+    "url": "https://github.com/bc8h8666/gopeed-extension-jmcomic",
+    "directory": "extension"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "jm://*/*",
+          "jmcomic://*/*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "site",
+      "title": "备用网页域名",
+      "description": "自动模式优先使用客户端接口。网页备用线路仅使用 HTTPS。",
+      "type": "string",
+      "value": "18comic.vip"
+    },
+    {
+      "name": "webOnly",
+      "title": "仅使用网页版",
+      "description": "关闭时由客户端自动选择线路，必要时回退到网页。通常保持关闭。",
+      "type": "boolean",
+      "value": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+extension/index.js linguist-generated=true
+extension/manifest.json linguist-generated=true
+vendor/** linguist-vendored=true

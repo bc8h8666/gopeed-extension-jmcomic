@@ -1,0 +1,4 @@
+# Test-only dependencies. The installed Gopeed plugin needs none of these.
+Pillow==12.1.0
+jmcomic==2.7.0
+PyYAML==6.0.3

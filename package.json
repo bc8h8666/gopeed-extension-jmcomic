@@ -1,0 +1,17 @@
+{
+  "name": "gopeed-extension-jmcomic",
+  "private": true,
+  "version": "0.2.1",
+  "description": "Build and offline tests for a third-party Gopeed desktop extension",
+  "license": "MIT",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "node tools/build.mjs --check && node --test tests/package.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jmcomic-sdk-pwa": "0.2.26"
+  }
+}
